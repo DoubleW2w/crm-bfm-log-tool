@@ -1,0 +1,80 @@
+# === Go ===
+# Binaries
+*.exe
+*.exe~
+*.dll
+*.so
+*.dylib
+bfm-log-tool
+bfm-log-tool.exe
+bfm-analyze
+bfm-analyze.exe
+
+# Go test binaries
+*.test
+*.out
+
+# Go build cache
+go.work
+
+# === Node.js / React / Vite ===
+node_modules/
+web/node_modules/
+web/dist/
+web/dist-ssr/
+
+# Vite temp files
+*.local
+vite.config.*.timestamp-*
+
+# TypeScript build cache
+*.tsbuildinfo
+
+# === IDE / Editor ===
+.idea/
+.vscode/
+*.swp
+*.swo
+*~
+.project
+.classpath
+.settings/
+
+# === OS generated ===
+.DS_Store
+.DS_Store?
+._*
+Thumbs.db
+Thumbs.db:SharedThumbs.db
+ehthumbs.db
+ehthumbs_vista.db
+Desktop.ini
+$RECYCLE.BIN/
+
+# === Environment / Secrets ===
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+*.p12
+
+# === Log files (BFM sample data) ===
+bfmlogDir/
+*.log
+
+# === Build artifacts ===
+dist/
+dist
+
+
+
+# === Debug / Profiling ===
+debug
+*.prof
+*.pprof
+cpu.prof
+mem.prof
+
+# === Claude / gstack local state ===
+.claude/

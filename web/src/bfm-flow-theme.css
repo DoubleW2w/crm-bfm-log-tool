@@ -1,0 +1,342 @@
+/* BFM Flow DAG theme - CSS custom properties for action type colors */
+
+/* === Color tokens === */
+:root {
+  /* Action type palette */
+  --bfm-fc: #1677ff;
+  --bfm-bc: #52c41a;
+  --bfm-process: #722ed1;
+  --bfm-bo-method: #fa8c16;
+  --bfm-event: #13c2c2;
+  --bfm-order-rule: #eb2f96;
+  --bfm-app: #2f54eb;
+  --bfm-reload: #f5222d;
+  --bfm-debug: #8c8c8c;
+  --bfm-root: #595959;
+  --bfm-default: #8c8c8c;
+
+  /* Error / warn */
+  --bfm-error: #ff4d4f;
+  --bfm-warn: #faad14;
+
+  /* Node sizing */
+  --bfm-node-radius: 6px;
+  --bfm-node-min-width: 180px;
+  --bfm-node-compact-height: 28px;
+  --bfm-node-expanded-height: auto;
+
+  /* Edge */
+  --bfm-edge: #bfbfbf;
+  --bfm-edge-error: #ff4d4f;
+}
+
+/* Dark theme overrides */
+.theme-dark {
+  --bfm-fc: #4096ff;
+  --bfm-bc: #73d13d;
+  --bfm-process: #85a5ff;
+  --bfm-bo-method: #ffc069;
+  --bfm-event: #36cfc9;
+  --bfm-order-rule: #f759ab;
+  --bfm-app: #597ef7;
+  --bfm-reload: #ff7875;
+  --bfm-debug: #a0a0a0;
+  --bfm-root: #8c8c8c;
+  --bfm-default: #a0a0a0;
+  --bfm-error: #ff7875;
+  --bfm-warn: #ffc53d;
+  --bfm-edge: #555;
+}
+
+/* === React Flow container === */
+.bfm-flow-container {
+  width: 100%;
+  height: 100%;
+}
+
+.bfm-flow-container .react-flow__background {
+  background: transparent;
+}
+
+/* === Custom node card === */
+.bfm-node-card {
+  min-width: var(--bfm-node-min-width);
+  border-radius: var(--bfm-node-radius);
+  border: 2px solid var(--bfm-default);
+  background: #fff;
+  padding: 0;
+  font-size: 12px;
+  transition: box-shadow 0.15s, border-color 0.15s;
+}
+
+.theme-dark .bfm-node-card {
+  background: #1f1f1f;
+  color: #e0e0e0;
+}
+
+.bfm-node-card:hover {
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.15);
+}
+
+.bfm-node-card--error {
+  border-color: var(--bfm-error);
+  animation: bfm-error-pulse 2s infinite;
+}
+
+.bfm-node-card--selected {
+  border-width: 2px;
+  box-shadow: 0 0 0 1px rgba(22, 119, 255, 0.2), 0 4px 12px rgba(0, 0, 0, 0.15);
+}
+
+.bfm-node-card--orphaned {
+  border-style: dashed;
+  opacity: 0.7;
+}
+
+/* === Action type stripe (left border) === */
+.bfm-node-card[data-action="FC"] { border-left: 4px solid var(--bfm-fc); }
+.bfm-node-card[data-action="BC"] { border-left: 4px solid var(--bfm-bc); }
+.bfm-node-card[data-action="PROCESS"] { border-left: 4px solid var(--bfm-process); }
+.bfm-node-card[data-action="BO_METHOD"] { border-left: 4px solid var(--bfm-bo-method); }
+.bfm-node-card[data-action="EVENT"] { border-left: 4px solid var(--bfm-event); }
+.bfm-node-card[data-action="OrderRule"] { border-left: 4px solid var(--bfm-order-rule); }
+.bfm-node-card[data-action="APP"] { border-left: 4px solid var(--bfm-app); }
+.bfm-node-card[data-action="RELOAD_BO_FORCE"] { border-left: 4px solid var(--bfm-reload); }
+.bfm-node-card[data-action="ROOT"] { border-left: 4px solid var(--bfm-root); }
+
+/* === Node header === */
+.bfm-node-header {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  padding: 4px 8px;
+  font-weight: 600;
+  font-size: 11px;
+  border-bottom: 1px solid rgba(0, 0, 0, 0.06);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.bfm-node-header .bfm-action-badge {
+  display: inline-block;
+  padding: 0 4px;
+  border-radius: 3px;
+  font-size: 10px;
+  font-weight: 700;
+  color: #fff;
+  flex-shrink: 0;
+}
+
+/* Action badge colors */
+.bfm-action-badge[data-action="FC"] { background: var(--bfm-fc); }
+.bfm-action-badge[data-action="BC"] { background: var(--bfm-bc); }
+.bfm-action-badge[data-action="PROCESS"] { background: var(--bfm-process); }
+.bfm-action-badge[data-action="BO_METHOD"] { background: var(--bfm-bo-method); }
+.bfm-action-badge[data-action="EVENT"] { background: var(--bfm-event); }
+.bfm-action-badge[data-action="OrderRule"] { background: var(--bfm-order-rule); }
+.bfm-action-badge[data-action="APP"] { background: var(--bfm-app); }
+.bfm-action-badge[data-action="RELOAD_BO_FORCE"] { background: var(--bfm-reload); }
+.bfm-action-badge[data-action="ROOT"] { background: var(--bfm-root); }
+
+/* === Node body (expanded only) === */
+.bfm-node-body {
+  padding: 4px 8px;
+  font-size: 11px;
+  color: rgba(0, 0, 0, 0.65);
+}
+
+.theme-dark .bfm-node-body {
+  color: rgba(255, 255, 255, 0.65);
+}
+
+.bfm-node-body .bfm-row {
+  display: flex;
+  justify-content: space-between;
+  gap: 8px;
+  line-height: 1.6;
+}
+
+.bfm-node-body .bfm-label {
+  color: inherit;
+  opacity: 0.6;
+}
+
+/* === FC compact mode === */
+.bfm-node-card--compact {
+  min-width: 140px;
+  height: var(--bfm-node-compact-height);
+  display: flex;
+  align-items: center;
+}
+
+.bfm-node-card--compact .bfm-node-header {
+  border-bottom: none;
+  padding: 0 6px;
+  font-size: 11px;
+}
+
+/* === Handle styles === */
+.bfm-node-card .react-flow__handle {
+  width: 6px;
+  height: 6px;
+  background: var(--bfm-edge);
+  border: none;
+}
+
+/* === Flow toolbar === */
+.bfm-flow-toolbar {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 8px 12px;
+  background: rgba(255, 255, 255, 0.9);
+  border-bottom: 1px solid rgba(0, 0, 0, 0.06);
+  flex-wrap: wrap;
+}
+
+.theme-dark .bfm-flow-toolbar {
+  background: rgba(30, 30, 30, 0.9);
+  border-bottom-color: rgba(255, 255, 255, 0.08);
+}
+
+/* === Status bar === */
+.bfm-flow-status {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  padding: 6px 12px;
+  font-size: 12px;
+  color: rgba(0, 0, 0, 0.45);
+  border-top: 1px solid rgba(0, 0, 0, 0.06);
+  background: rgba(255, 255, 255, 0.9);
+}
+
+.theme-dark .bfm-flow-status {
+  color: rgba(255, 255, 255, 0.45);
+  background: rgba(30, 30, 30, 0.9);
+  border-top-color: rgba(255, 255, 255, 0.08);
+}
+
+.bfm-flow-status .bfm-stat {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+}
+
+.bfm-flow-status .bfm-stat-value {
+  font-weight: 600;
+}
+
+.bfm-flow-status .bfm-stat--error .bfm-stat-value {
+  color: var(--bfm-error);
+}
+
+/* === Split panel layout === */
+.bfm-flow-split {
+  display: flex;
+  flex: 1;
+  overflow: hidden;
+}
+
+.bfm-flow-split-left {
+  width: 260px;
+  min-width: 200px;
+  border-right: 1px solid rgba(0, 0, 0, 0.06);
+  overflow-y: auto;
+  flex-shrink: 0;
+}
+
+.theme-dark .bfm-flow-split-left {
+  border-right-color: rgba(255, 255, 255, 0.08);
+}
+
+.bfm-flow-split-right {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+}
+
+/* === Track list in split left === */
+.bfm-track-list-item {
+  padding: 8px 12px;
+  cursor: pointer;
+  border-bottom: 1px solid rgba(0, 0, 0, 0.04);
+  transition: background 0.1s;
+}
+
+.bfm-track-list-item:hover {
+  background: rgba(0, 0, 0, 0.04);
+}
+
+.bfm-track-list-item--active {
+  background: rgba(22, 119, 255, 0.08);
+}
+
+.theme-dark .bfm-track-list-item:hover {
+  background: rgba(255, 255, 255, 0.06);
+}
+
+.theme-dark .bfm-track-list-item--active {
+  background: rgba(22, 119, 255, 0.2);
+}
+
+.bfm-track-list-item .bfm-track-id {
+  font-size: 12px;
+  font-weight: 600;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.bfm-track-list-item .bfm-track-meta {
+  font-size: 11px;
+  color: rgba(0, 0, 0, 0.45);
+  margin-top: 2px;
+}
+
+.theme-dark .bfm-track-list-item .bfm-track-meta {
+  color: rgba(255, 255, 255, 0.45);
+}
+
+/* === Error node pulsing border animation === */
+@keyframes bfm-error-pulse {
+  0%, 100% { border-color: var(--bfm-error); }
+  50% { border-color: transparent; }
+}
+
+/* === Duration bar === */
+.bfm-duration-bar {
+  height: 4px;
+  background: rgba(0, 0, 0, 0.06);
+  border-radius: 2px;
+  margin: 2px 0;
+  overflow: hidden;
+}
+
+.theme-dark .bfm-duration-bar {
+  background: rgba(255, 255, 255, 0.08);
+}
+
+.bfm-duration-bar-fill {
+  height: 100%;
+  border-radius: 2px;
+  transition: width 0.2s;
+}
+
+/* === No match message === */
+.bfm-no-match-message {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  font-size: 13px;
+  color: rgba(0, 0, 0, 0.45);
+  pointer-events: none;
+  z-index: 5;
+}
+
+.theme-dark .bfm-no-match-message {
+  color: rgba(255, 255, 255, 0.45);
+}
